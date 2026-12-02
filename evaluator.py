@@ -1,3 +1,10 @@
+"""
+Stage 3: Multi-Model Vision Evaluation & Failure Diagnostics
+------------------------------------------------------------
+Evaluates Vision-Language Models (VLMs) across Clean, Medium, and Hard chart
+distortions and categorizes every failure (OCR/Reasoning vs. API Infrastructure).
+"""
+
 import os
 import re
 import json
@@ -7,9 +14,10 @@ from PIL import Image
 from google import genai
 from google.genai import types
 
-# Load API key from .env
+# Load GEMINI_API_KEY from .env file
 load_dotenv()
 
+# Initialize Gemini client with a 60-second timeout for multimodal requests
 gemini_client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY"),
     http_options=types.HttpOptions(timeout=60000),
@@ -19,28 +27,15 @@ os.makedirs("results", exist_ok=True)
 
 
 def find_working_vision_models() -> list:
-    """Tests candidate multimodal models with a tiny ping and picks 2 that actually work right now."""
+    """Verifies candidate multimodal models with a lightweight ping and returns up to 2 active models."""
     candidates = [
         "gemini-3.5-flash-lite",
-        "gemma-3-27b-it",
-        "gemma-3-12b-it",
-        "gemma-3-4b-it",
+        "gemini-3.1-flash-lite",
         "gemini-3.8-flash",
-        "gemini-3.8-pro",
     ]
-    try:
-        for m in gemini_client.models.list():
-            name = m.name.replace("models/", "")
-            actions = getattr(m, "supported_actions", []) or []
-            if ("gemini" in name.lower() or "gemma-3" in name.lower()) and "generateContent" in actions:
-                if not any(skip in name.lower() for skip in ["embedding", "imagen", "veo", "aqa", "tts", "2.5", "2.0", "1.5"]):
-                    if name not in candidates:
-                        candidates.append(name)
-    except Exception:
-        pass
 
     working = []
-    print("[*] Checking which models have active quota right now...")
+    print("[*] Checking active multimodal models...")
     for model_name in candidates:
         try:
             resp = gemini_client.models.generate_content(
@@ -61,7 +56,7 @@ def find_working_vision_models() -> list:
 
 
 def extract_number(text: str):
-    """Extracts the final numeric answer (including negative numbers) from AI response."""
+    """Extracts the final integer answer (including negative numbers) from model output."""
     if not text:
         return None
     matches = re.findall(r"-?\d+", text.replace(",", ""))
@@ -69,7 +64,7 @@ def extract_number(text: str):
 
 
 def classify_failure(passed: bool, pred, raw_text: str) -> str:
-    """Categorizes why a model failed on a given image."""
+    """Classifies failed predictions into Infrastructure, Parsing, or OCR/Reasoning errors."""
     if passed:
         return "NONE"
     if pred is None and "Error:" in str(raw_text):
@@ -80,9 +75,9 @@ def classify_failure(passed: bool, pred, raw_text: str) -> str:
 
 
 def ask_vision_model(model_name: str, image_path: str, question: str) -> str:
-    """Sends resized chart image + question to a verified multimodal model."""
+    """Sends a resized chart image and question to a VLM with one automatic retry on transient errors."""
     img = Image.open(image_path)
-    img.thumbnail((800, 800))
+    img.thumbnail((800, 800))  # Resize image to reduce upload latency while keeping text readable
     prompt = f"{question}\nGive a very short calculation and end with the final integer answer."
 
     for attempt in range(2):
@@ -93,6 +88,7 @@ def ask_vision_model(model_name: str, image_path: str, question: str) -> str:
             )
             return response.text.strip()
         except Exception as e:
+            # Retry once on temporary server overload (503/504/429) or timeout
             if any(code in str(e).lower() for code in ["503", "504", "429", "timed out"]) and attempt == 0:
                 time.sleep(3)
                 continue
@@ -100,15 +96,16 @@ def ask_vision_model(model_name: str, image_path: str, question: str) -> str:
 
 
 def run_evaluation():
+    """Runs the benchmark across Clean, Medium, and Hard tiers and saves results to JSON."""
     models = find_working_vision_models()
     if len(models) < 2:
-        print(f"\n[!] Only found {len(models)} working model(s): {models}. Please check your GEMINI_API_KEY in .env")
+        print(f"\n[!] Found only {len(models)} working model(s): {models}. Check GEMINI_API_KEY in .env.")
         return
 
+    # Load first 5 tasks (15 images total across 3 difficulty tiers)
     with open("dataset/tasks.json", "r") as f:
-        tasks = json.load(f)
+        tasks = json.load(f)[:5]
 
-    tasks = tasks[:5]
     levels = ["clean", "medium", "hard"]
     scores = {m: {"clean": 0, "medium": 0, "hard": 0} for m in models}
     detailed_logs = []
@@ -125,6 +122,7 @@ def run_evaluation():
             img_path = task[f"{level}_image"]
             results = {}
 
+            # Query each model on the current chart difficulty level
             for m in models:
                 try:
                     raw = ask_vision_model(m, img_path, question)
@@ -148,6 +146,7 @@ def run_evaluation():
                 f"Model-2: {str(m2_ans):5s} ({'PASS' if m2_pass else m2_reason})"
             )
 
+            # Record per-image predictions and failure reasons
             detailed_logs.append({
                 "task_id": task_id,
                 "difficulty": level,
@@ -160,8 +159,9 @@ def run_evaluation():
                 f"{models[1]}_reason": m2_reason,
             })
 
-            time.sleep(1.5)
+            time.sleep(1.5)  # Brief delay to avoid hitting per-minute rate limits
 
+    # Compute percentage accuracy per difficulty tier
     total = len(tasks)
     summary = {
         m: {lvl: f"{(count / total) * 100:.1f}%" for lvl, count in lvl_scores.items()}
