@@ -1,0 +1,185 @@
+{
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": {
+    "gemini-3.5-flash-lite": {
+      "clean": "100.0%",
+      "medium": "80.0%",
+      "hard": "80.0%"
+    },
+    "gemini-3.1-flash-lite": {
+      "clean": "80.0%",
+      "medium": "100.0%",
+      "hard": "80.0%"
+    }
+  },
+  "details": [
+    {
+      "task_id": 1,
+      "difficulty": "clean",
+      "ground_truth": -50,
+      "gemini-3.5-flash-lite_pred": -50,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": -50,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 1,
+      "difficulty": "medium",
+      "ground_truth": -50,
+      "gemini-3.5-flash-lite_pred": -50,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": -50,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 1,
+      "difficulty": "hard",
+      "ground_truth": -50,
+      "gemini-3.5-flash-lite_pred": -50,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": -3,
+      "gemini-3.1-flash-lite_pass": false,
+      "gemini-3.1-flash-lite_reason": "OCR_OR_REASONING_ERROR (Wrong calculation)"
+    },
+    {
+      "task_id": 2,
+      "difficulty": "clean",
+      "ground_truth": 59,
+      "gemini-3.5-flash-lite_pred": 59,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": null,
+      "gemini-3.1-flash-lite_pass": false,
+      "gemini-3.1-flash-lite_reason": "API_INFRA_ERROR (503/Timeout)"
+    },
+    {
+      "task_id": 2,
+      "difficulty": "medium",
+      "ground_truth": 59,
+      "gemini-3.5-flash-lite_pred": 59,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 59,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 2,
+      "difficulty": "hard",
+      "ground_truth": 59,
+      "gemini-3.5-flash-lite_pred": 59,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 59,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 3,
+      "difficulty": "clean",
+      "ground_truth": -104,
+      "gemini-3.5-flash-lite_pred": -104,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": -104,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 3,
+      "difficulty": "medium",
+      "ground_truth": -104,
+      "gemini-3.5-flash-lite_pred": -94,
+      "gemini-3.5-flash-lite_pass": false,
+      "gemini-3.5-flash-lite_reason": "OCR_OR_REASONING_ERROR (Wrong calculation)",
+      "gemini-3.1-flash-lite_pred": -104,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 3,
+      "difficulty": "hard",
+      "ground_truth": -104,
+      "gemini-3.5-flash-lite_pred": -161,
+      "gemini-3.5-flash-lite_pass": false,
+      "gemini-3.5-flash-lite_reason": "OCR_OR_REASONING_ERROR (Wrong calculation)",
+      "gemini-3.1-flash-lite_pred": -104,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 4,
+      "difficulty": "clean",
+      "ground_truth": 104,
+      "gemini-3.5-flash-lite_pred": 104,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 104,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 4,
+      "difficulty": "medium",
+      "ground_truth": 104,
+      "gemini-3.5-flash-lite_pred": 104,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 104,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 4,
+      "difficulty": "hard",
+      "ground_truth": 104,
+      "gemini-3.5-flash-lite_pred": 104,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 104,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 5,
+      "difficulty": "clean",
+      "ground_truth": 56,
+      "gemini-3.5-flash-lite_pred": 56,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 56,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 5,
+      "difficulty": "medium",
+      "ground_truth": 56,
+      "gemini-3.5-flash-lite_pred": 56,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 56,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    },
+    {
+      "task_id": 5,
+      "difficulty": "hard",
+      "ground_truth": 56,
+      "gemini-3.5-flash-lite_pred": 56,
+      "gemini-3.5-flash-lite_pass": true,
+      "gemini-3.5-flash-lite_reason": "NONE",
+      "gemini-3.1-flash-lite_pred": 56,
+      "gemini-3.1-flash-lite_pass": true,
+      "gemini-3.1-flash-lite_reason": "NONE"
+    }
+  ]
+}

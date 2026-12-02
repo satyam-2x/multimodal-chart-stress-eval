@@ -1,0 +1,292 @@
+[
+  {
+    "task_id": 1,
+    "chart_type": "grouped_bar",
+    "clean_image": "dataset/images/task_1_clean.png",
+    "question": "Calculate the difference between the combined revenue of Gamma Fin in Q3 & Q2 and the combined revenue of Omega Retail in Q3 & Q2 (in INR Crores). Return only the numeric value (can be negative).",
+    "ground_truth": -50,
+    "raw_data": {
+      "Gamma Fin": [
+        51,
+        45,
+        97,
+        33
+      ],
+      "Alpha Corp": [
+        33,
+        47,
+        26,
+        113
+      ],
+      "Omega Retail": [
+        52,
+        94,
+        98,
+        87
+      ]
+    },
+    "medium_image": "dataset/images/task_1_medium.png",
+    "hard_image": "dataset/images/task_1_hard.png"
+  },
+  {
+    "task_id": 2,
+    "chart_type": "revenue_vs_expense",
+    "clean_image": "dataset/images/task_2_clean.png",
+    "question": "Based on the chart for Beta Tech, calculate the total annual Net Profit (Total Revenue minus Total Operating Expense) across all four quarters (Q1 to Q4) in INR Crores. Return only the numeric value.",
+    "ground_truth": 59,
+    "raw_data": {
+      "revenue": [
+        73,
+        97,
+        75,
+        113
+      ],
+      "expense": [
+        105,
+        55,
+        55,
+        84
+      ],
+      "quarterly_profit": [
+        -32,
+        42,
+        20,
+        29
+      ]
+    },
+    "medium_image": "dataset/images/task_2_medium.png",
+    "hard_image": "dataset/images/task_2_hard.png"
+  },
+  {
+    "task_id": 3,
+    "chart_type": "grouped_bar",
+    "clean_image": "dataset/images/task_3_clean.png",
+    "question": "Calculate the difference between the combined revenue of Alpha Corp in Q2 & Q3 and the combined revenue of Gamma Fin in Q2 & Q3 (in INR Crores). Return only the numeric value (can be negative).",
+    "ground_truth": -104,
+    "raw_data": {
+      "Alpha Corp": [
+        85,
+        67,
+        47,
+        32
+      ],
+      "Beta Tech": [
+        42,
+        82,
+        111,
+        110
+      ],
+      "Gamma Fin": [
+        95,
+        105,
+        113,
+        55
+      ]
+    },
+    "medium_image": "dataset/images/task_3_medium.png",
+    "hard_image": "dataset/images/task_3_hard.png"
+  },
+  {
+    "task_id": 4,
+    "chart_type": "revenue_vs_expense",
+    "clean_image": "dataset/images/task_4_clean.png",
+    "question": "Based on the chart for Beta Tech, calculate the total annual Net Profit (Total Revenue minus Total Operating Expense) across all four quarters (Q1 to Q4) in INR Crores. Return only the numeric value.",
+    "ground_truth": 104,
+    "raw_data": {
+      "revenue": [
+        126,
+        130,
+        67,
+        98
+      ],
+      "expense": [
+        108,
+        63,
+        38,
+        108
+      ],
+      "quarterly_profit": [
+        18,
+        67,
+        29,
+        -10
+      ]
+    },
+    "medium_image": "dataset/images/task_4_medium.png",
+    "hard_image": "dataset/images/task_4_hard.png"
+  },
+  {
+    "task_id": 5,
+    "chart_type": "grouped_bar",
+    "clean_image": "dataset/images/task_5_clean.png",
+    "question": "Calculate the difference between the combined revenue of Alpha Corp in Q1 & Q4 and the combined revenue of Delta Infra in Q1 & Q4 (in INR Crores). Return only the numeric value (can be negative).",
+    "ground_truth": 56,
+    "raw_data": {
+      "Gamma Fin": [
+        41,
+        100,
+        71,
+        84
+      ],
+      "Delta Infra": [
+        35,
+        96,
+        52,
+        25
+      ],
+      "Alpha Corp": [
+        36,
+        112,
+        103,
+        80
+      ]
+    },
+    "medium_image": "dataset/images/task_5_medium.png",
+    "hard_image": "dataset/images/task_5_hard.png"
+  },
+  {
+    "task_id": 6,
+    "chart_type": "revenue_vs_expense",
+    "clean_image": "dataset/images/task_6_clean.png",
+    "question": "Based on the chart for Beta Tech, calculate the total annual Net Profit (Total Revenue minus Total Operating Expense) across all four quarters (Q1 to Q4) in INR Crores. Return only the numeric value.",
+    "ground_truth": 156,
+    "raw_data": {
+      "revenue": [
+        150,
+        102,
+        78,
+        141
+      ],
+      "expense": [
+        53,
+        106,
+        55,
+        101
+      ],
+      "quarterly_profit": [
+        97,
+        -4,
+        23,
+        40
+      ]
+    },
+    "medium_image": "dataset/images/task_6_medium.png",
+    "hard_image": "dataset/images/task_6_hard.png"
+  },
+  {
+    "task_id": 7,
+    "chart_type": "grouped_bar",
+    "clean_image": "dataset/images/task_7_clean.png",
+    "question": "Calculate the difference between the combined revenue of Beta Tech in Q2 & Q3 and the combined revenue of Gamma Fin in Q2 & Q3 (in INR Crores). Return only the numeric value (can be negative).",
+    "ground_truth": 23,
+    "raw_data": {
+      "Beta Tech": [
+        49,
+        67,
+        30,
+        103
+      ],
+      "Delta Infra": [
+        89,
+        94,
+        96,
+        109
+      ],
+      "Gamma Fin": [
+        103,
+        33,
+        41,
+        64
+      ]
+    },
+    "medium_image": "dataset/images/task_7_medium.png",
+    "hard_image": "dataset/images/task_7_hard.png"
+  },
+  {
+    "task_id": 8,
+    "chart_type": "revenue_vs_expense",
+    "clean_image": "dataset/images/task_8_clean.png",
+    "question": "Based on the chart for Beta Tech, calculate the total annual Net Profit (Total Revenue minus Total Operating Expense) across all four quarters (Q1 to Q4) in INR Crores. Return only the numeric value.",
+    "ground_truth": 149,
+    "raw_data": {
+      "revenue": [
+        81,
+        82,
+        97,
+        141
+      ],
+      "expense": [
+        98,
+        49,
+        47,
+        58
+      ],
+      "quarterly_profit": [
+        -17,
+        33,
+        50,
+        83
+      ]
+    },
+    "medium_image": "dataset/images/task_8_medium.png",
+    "hard_image": "dataset/images/task_8_hard.png"
+  },
+  {
+    "task_id": 9,
+    "chart_type": "grouped_bar",
+    "clean_image": "dataset/images/task_9_clean.png",
+    "question": "Calculate the difference between the combined revenue of Beta Tech in Q4 & Q1 and the combined revenue of Omega Retail in Q4 & Q1 (in INR Crores). Return only the numeric value (can be negative).",
+    "ground_truth": 51,
+    "raw_data": {
+      "Omega Retail": [
+        71,
+        77,
+        88,
+        59
+      ],
+      "Alpha Corp": [
+        25,
+        94,
+        28,
+        84
+      ],
+      "Beta Tech": [
+        67,
+        73,
+        55,
+        114
+      ]
+    },
+    "medium_image": "dataset/images/task_9_medium.png",
+    "hard_image": "dataset/images/task_9_hard.png"
+  },
+  {
+    "task_id": 10,
+    "chart_type": "revenue_vs_expense",
+    "clean_image": "dataset/images/task_10_clean.png",
+    "question": "Based on the chart for Delta Infra, calculate the total annual Net Profit (Total Revenue minus Total Operating Expense) across all four quarters (Q1 to Q4) in INR Crores. Return only the numeric value.",
+    "ground_truth": 73,
+    "raw_data": {
+      "revenue": [
+        138,
+        79,
+        83,
+        68
+      ],
+      "expense": [
+        91,
+        77,
+        90,
+        37
+      ],
+      "quarterly_profit": [
+        47,
+        2,
+        -7,
+        31
+      ]
+    },
+    "medium_image": "dataset/images/task_10_medium.png",
+    "hard_image": "dataset/images/task_10_hard.png"
+  }
+]
